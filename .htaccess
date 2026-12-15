@@ -1,0 +1,3 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)(\.env|\.git|vendor|config|seed|composer\.) - [F]
