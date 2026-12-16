@@ -1,0 +1,14 @@
+[
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37e5" }, "codigo" : "ACT-LAB01-001", "tipo" : "Laptop", "marca" : "Lenovo", "ubicacion" : "Laboratorio 1" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37e6" }, "codigo" : "ACT-LAB01-002", "tipo" : "Proyector", "marca" : "Epson", "ubicacion" : "Laboratorio 2" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37e7" }, "codigo" : "ACT-LAB01-003", "tipo" : "Impresora", "marca" : "HP", "ubicacion" : "Laboratorio 3" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37e8" }, "codigo" : "ACT-LAB01-004", "tipo" : "Switch", "marca" : "Cisco", "ubicacion" : "Laboratorio 1" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37e9" }, "codigo" : "ACT-LAB01-005", "tipo" : "Laptop", "marca" : "Dell", "ubicacion" : "Laboratorio 2" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37ea" }, "codigo" : "ACT-LAB01-006", "tipo" : "Laptop", "marca" : "Lenovo", "ubicacion" : "Laboratorio 3" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37eb" }, "codigo" : "ACT-LAB01-007", "tipo" : "Proyector", "marca" : "Epson", "ubicacion" : "Laboratorio 1" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37ec" }, "codigo" : "ACT-LAB01-008", "tipo" : "Impresora", "marca" : "HP", "ubicacion" : "Laboratorio 2" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37ed" }, "codigo" : "ACT-LAB01-009", "tipo" : "Switch", "marca" : "Cisco", "ubicacion" : "Laboratorio 3" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37ee" }, "codigo" : "ACT-LAB01-010", "tipo" : "Laptop", "marca" : "Dell", "ubicacion" : "Laboratorio 1" },
+{ "_id" : { "$oid" : "6b20d437af3567f378002a46" }, "codigo" : "ACT-LAB01-099", "tipo" : "Laptop", "marca" : "HP", "ubicacion" : "Laboratorio 1" },
+{ "_id" : { "$oid" : "6b20d483af3567f378002a47" }, "codigo" : "ACT-LAB01-100", "tipo" : "Laptop", "marca" : "HP", "ubicacion" : "Laboratorio 1" }
+]

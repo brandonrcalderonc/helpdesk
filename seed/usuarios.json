@@ -1,0 +1,5 @@
+[
+{ "_id" : { "$oid" : "6b20c6a8ec57495edf0d37e2" }, "email" : "admin@espeu.local", "nombre" : "Ana Admin", "rol" : "tecnico", "password" : "$2y$12$3YSim2lGGC.1PFCZi5HSG.Vki.3gqZVGvwUFndhN.Bems/jfPVeAu" },
+{ "_id" : { "$oid" : "6b20c6a8ec57495edf0d37e3" }, "email" : "tecnico@espeu.local", "nombre" : "Luis Técnico", "rol" : "tecnico", "password" : "$2y$12$haeM7sbbh5dIVSbYahZuMe0AaWXP4UA3P9YWx8PBQfEBaBYMAZHNu" },
+{ "_id" : { "$oid" : "6b20c6a9ec57495edf0d37e4" }, "email" : "usuario@espeu.local", "nombre" : "María Usuario", "rol" : "usuario", "password" : "$2y$12$4XLtgev7ajmAudiQf9bQyuTfP8zdVNSBFcQ8.S7nOo1hszG.frU2." }
+]
