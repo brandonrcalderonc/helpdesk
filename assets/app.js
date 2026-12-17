@@ -48,15 +48,16 @@ async function tickets() {
 }
 async function equipo(codigo) {
   const a = await api('activos.php?codigo=' + encodeURIComponent(codigo));
-  app.innerHTML = buscador() + `<h2 class="h5">${esc(a.codigo)}: ${esc(a.tipo)} ${esc(a.marca)}</h2><p>${esc(a.ubicacion)}</p>
+  app.innerHTML = buscador() + `<button class="btn btn-sm btn-outline-dark mb-3" onclick="tickets()">← Volver a tickets</button><h2 class="h5">${esc(a.codigo)}: ${esc(a.tipo)} ${esc(a.marca)}</h2><p>${esc(a.ubicacion)}</p>
   <form id="f" class="card card-body mb-3"><h3 class="h6">Nuevo ticket</h3>${input('titulo', 'Título')}<textarea class="form-control mb-2" name="descripcion" placeholder="Describa la falla" required></textarea>${select('prioridad', ['Crítica', 'Alta', 'Media', 'Baja'], 'Media')}<button class="btn btn-success">Crear ticket</button></form>
-  <h3 class="h6">Historial de fallas</h3><ul>${a.historial.map(t => `<li>${t.creado_en}: ${esc(t.titulo)} (${t.estado})</li>`).join('') || '<li>Sin fallas previas</li>'}</ul>`;
+  <h3 class="h6">Historial de fallas</h3><ul>${a.historial.map((t, i) => `<li><a href="#" data-h="${i}">${t.creado_en}: ${esc(t.titulo)} (${t.estado})</a></li>`).join('') || '<li>Sin fallas previas</li>'}</ul>`;
   activarBuscador();
+  app.querySelectorAll('[data-h]').forEach(x => x.onclick = e => { e.preventDefault(); detalle(a.historial[x.dataset.h]); });
   enviar($('#f'), async d => { await api('tickets.php', 'POST', {...d, codigo: a.codigo}); tickets(); });
 }
 function detalle(t) {
   const tec = yo.rol === 'tecnico';
-  app.innerHTML = `<h2 class="h5"><span class="luz ${t.semaforo}"></span> ${esc(t.titulo)}</h2><p>${esc(t.descripcion)}<br>${esc(t.activo.codigo)}, ${t.prioridad}, ${t.estado}<br>Técnico: ${esc(t.tecnico || 'sin asignar')}. Vence: ${t.limite_sla}</p>
+  app.innerHTML = `<button class="btn btn-sm btn-outline-dark mb-3" onclick="tickets()">← Volver a tickets</button><h2 class="h5"><span class="luz ${t.semaforo}"></span> ${esc(t.titulo)}</h2><p>${esc(t.descripcion)}<br>${esc(t.activo.codigo)}, ${t.prioridad}, ${t.estado}<br>Técnico: ${esc(t.tecnico || 'sin asignar')}. Vence: ${t.limite_sla}</p>
   <ul>${t.comentarios.map(c => `<li><b>${esc(c.autor)}</b> (${c.fecha}): ${esc(c.texto)}</li>`).join('')}</ul>
   ${t.estado === 'Cerrado' ? '' : `<form id="f" class="card card-body mb-2">${tec ? select('estado', ['Abierto', 'En Proceso', 'Resuelto', 'Cerrado'], t.estado) + select('tecnico', yo.tecnicos, t.tecnico || yo.nombre) : ''}<textarea class="form-control mb-2" name="comentario" placeholder="Comentario"></textarea><button class="btn btn-success">Guardar cambios</button></form>`}
   ${['Resuelto', 'Cerrado'].includes(t.estado) ? `<a class="btn btn-outline-dark" href="api/pdf.php?id=${t._id}">Descargar acta PDF</a>` : ''}`;
@@ -64,7 +65,7 @@ function detalle(t) {
 }
 async function activos(editar) {
   const l = await api('activos.php');
-  app.innerHTML = `<form id="f" class="card card-body mb-3">${input('codigo', 'Código, ej. ACT-LAB01-045')}${input('tipo', 'Tipo')}${input('marca', 'Marca')}${input('ubicacion', 'Ubicación')}<button class="btn btn-success">Guardar activo</button></form>
+  app.innerHTML = `<form id="f" class="card card-body mb-3">${input('codigo', 'Código, ej. ACT-LAB01-045')}${input('tipo', 'Tipo')}${input('marca', 'Marca')}${input('ubicacion', 'Ubicación')}<button class="btn btn-success">Guardar activo</button>${editar ? '<button type="button" class="btn btn-outline-secondary mt-2" onclick="activos()">Cancelar edición</button>' : ''}</form>
   <button class="btn btn-dark mb-2" onclick="print()">Imprimir etiquetas</button><div class="row g-2">${l.map((a, i) => `<div class="col-6 col-md-3"><div class="card card-body text-center"><div class="etq"><img class="img-fluid" src="${a.qr}" alt="QR"><b>${esc(a.codigo)}</b></div><small>${esc(a.tipo)} ${esc(a.marca)}</small><button class="btn btn-sm btn-link" data-e="${i}">Editar</button><button class="btn btn-sm btn-link text-danger" data-x="${i}">Eliminar</button></div></div>`).join('')}</div>`;
   const f = $('#f');
   if (editar) { for (const k of ['codigo', 'tipo', 'marca', 'ubicacion']) f[k].value = editar[k]; f.codigo.readOnly = true; }
